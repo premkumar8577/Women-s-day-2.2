@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For The Wonderful Women In My Life</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#ff6a88,#ff99ac);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+h1{
+font-size:40px;
+margin-bottom:10px;
+}
+
+.subtitle{
+font-size:18px;
+margin-bottom:25px;
+}
+
+.bouquet{
+font-size:80px;
+cursor:pointer;
+animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+}
+
+.envelope{
+width:240px;
+height:140px;
+background:white;
+border-radius:10px;
+position:relative;
+margin-top:25px;
+cursor:pointer;
+display:none;
+}
+
+.flap{
+position:absolute;
+top:-70px;
+width:0;
+height:0;
+border-left:120px solid transparent;
+border-right:120px solid transparent;
+border-bottom:70px solid #ff5c8a;
+transition:0.6s;
+}
+
+.letter{
+position:absolute;
+top:10px;
+left:10px;
+right:10px;
+bottom:10px;
+background:#fff0f5;
+border-radius:8px;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:15px;
+font-size:14px;
+color:#ff3d6e;
+opacity:0;
+transition:0.6s;
+}
+
+.open .flap{
+transform:rotateX(180deg);
+}
+
+.open .letter{
+opacity:1;
+}
+
+.messages{
+margin-top:25px;
+display:none;
+}
+
+.msg{
+background:white;
+color:#ff3d6e;
+padding:12px 20px;
+margin:8px;
+border-radius:20px;
+font-size:14px;
+box-shadow:0 6px 15px rgba(0,0,0,0.2);
+animation:fade 1s ease forwards;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+button{
+margin-top:20px;
+padding:14px 28px;
+font-size:16px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4b7d;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.heart{
+position:fixed;
+bottom:-10px;
+font-size:20px;
+animation:rise 6s linear infinite;
+}
+
+@keyframes rise{
+0%{transform:translateY(0); opacity:1;}
+100%{transform:translateY(-100vh); opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🌸 Happy Women's Day 🌸</h1>
+<div class="subtitle">A little surprise Pisachini </div>
+
+<div class="bouquet" onclick="showEnvelope()">💐</div>
+
+<div class="envelope" id="envelope" onclick="openLetter()">
+<div class="flap"></div>
+<div class="letter">
+You are strong , inspiring and irreplaceable, Pisachiniiiiiii
+Thank you for filling life with love and happiness 💖
+</div>
+</div>
+
+<div class="messages" id="messages">
+
+<div class="msg">Arehh 1 min , Tum toh pisachiniii ho 👀</div>
+<div class="msg"> Koi Baat nii pisachinii bhi toh Women hi hoti haii 😊</div>
+<div class="msg">You Ungrateful Potato 💖 Acha chlo thik hai....</div>
+<div class="msg"> Happppppieee Womens dayyyy!!!💐</div>
+<div class="msg">MAAAAAAAADDDDHHHUUUUMAAAKKKHHHIIIIIII ! 🐝 ✨</div>
+
+</div>
+
+<button onclick="Mujhe press kro()">Celebrate 🎉</button>
+
+<audio autoplay loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function showEnvelope(){
+document.getElementById("envelope").style.display="block";
+}
+
+function openLetter(){
+let env=document.getElementById("envelope");
+env.classList.toggle("open");
+
+document.getElementById("messages").style.display="block";
+}
+
+function celebrate(){
+
+for(let i=0;i<40;i++){
+createHeart();
+}
+
+alert("Happy Women's Day to the most wonderful Pisachiniiiii (Women)💐");
+}
+
+function createHeart(){
+
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>
